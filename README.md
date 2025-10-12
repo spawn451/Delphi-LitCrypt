@@ -240,19 +240,6 @@ end;
 
 **🔐 Use DecryptSecure() with direct output for best memory protection!**
 
-## 🛡️ Configuration
-
-### Library Path Setup
-After installing the plugin, you must add the `src` folder to your Delphi library path:
-
-1. **Tools → Options → Language → Delphi → Library**
-2. **Library path - Click "..." next to "Library path"**
-3. **Add the full path to your `src` folder**
-   - Example: `C:\YourPath\Delphi LitCrypt Plugin_v.1.1\src`
-4. **Click OK to save**
-
-This makes `LitCrypt.pas` available to all your projects without copying files.
-
 ### Key Security
 - Encryption key is encrypted with salt during compilation
 - Same key derivation approach ensures consistent encryption/decryption
@@ -310,20 +297,4 @@ You can use System Informer for this.
 - **Significant improvement** over plain text storage
 - Salt-based approach hides the actual key from static analysis
 - Combine with other security measures for high-security applications
-- Works consistently across all computers without external dependencies
-
-## 🤝 Usage Example
-
-### Database Connection
-```pascal
-program MyApp;
-uses LitCrypt;
-
-begin
-  // Before
-  ConnectionString := 'Server=prod;Password=secret123;';
-
-  // After encryption
-  ConnectionString := DecryptString([$53, $32, $33, $76, $32, $33, ...]);
-end.
-```
+- Works consistently across all computers without external dependenciess
